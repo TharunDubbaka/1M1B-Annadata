@@ -40,7 +40,7 @@ body{
   padding:28px 24px 60px;
 }
 
-/* ===== Header ===== */
+
 .masthead{
   display:flex;
   justify-content:space-between;
@@ -106,7 +106,6 @@ body{
   line-height:1.6;
 }
 
-/* ===== Layout ===== */
 .app-grid{
   display:grid;
   grid-template-columns: 300px 1fr;
@@ -118,7 +117,6 @@ body{
   .app-grid{grid-template-columns:1fr;}
 }
 
-/* ===== Knowledge base panel ===== */
 .kb-panel{
   background:var(--white);
   border:1.5px solid var(--line);
@@ -261,7 +259,7 @@ body{
   color:var(--leaf);
 }
 
-/* Retrieved source "field note" cards */
+
 .sources-row{display:flex; flex-direction:column; gap:6px;}
 .source-card{
   background:var(--white);
@@ -299,7 +297,6 @@ body{
   margin-top:2px;
 }
 
-/* Typing */
 .typing-bubble{
   display:flex; gap:4px; padding:13px 16px;
   background:var(--paper-dark);
@@ -315,7 +312,6 @@ body{
 .typing-bubble span:nth-child(3){animation-delay:0.3s;}
 @keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:0.4;}30%{transform:translateY(-4px);opacity:1;}}
 
-/* Suggestions */
 .suggestions{
   display:flex;
   flex-wrap:wrap;
@@ -339,7 +335,6 @@ body{
   border-color:var(--crop);
 }
 
-/* Input */
 .chat-input-bar{
   display:flex;
   gap:10px;
@@ -378,7 +373,6 @@ body{
 .send-btn:hover{background:var(--soil-dark);}
 .send-btn:disabled{opacity:0.4; cursor:not-allowed;}
 
-/* ===== Footer note strip ===== */
 .footer-strip{
   margin-top:30px;
   display:grid;
@@ -509,7 +503,6 @@ body{
 </div>
 
 <script>
-// ===================== MOCK KNOWLEDGE BASE =====================
 const KB = [
   {
     id: "irrigation-wheat",
@@ -576,7 +569,6 @@ const KB = [
   }
 ];
 
-// ===================== SIMPLE RETRIEVAL (keyword scoring) =====================
 function retrieve(query, topK = 2) {
   const q = query.toLowerCase();
   const scored = KB.map(doc => {
@@ -591,7 +583,6 @@ function retrieve(query, topK = 2) {
   return scored.slice(0, topK);
 }
 
-// ===================== MOCK GENERATION (template synthesis over retrieved chunks) =====================
 function generateAnswer(query, retrieved) {
   if (retrieved.length === 0) {
     return {
@@ -610,7 +601,6 @@ function generateAnswer(query, retrieved) {
   return { text: answer, grounded: true };
 }
 
-// ===================== UI WIRING =====================
 const chatScroll = document.getElementById("chat-scroll");
 const chatInput = document.getElementById("chat-input");
 const sendBtn = document.getElementById("send-btn");
